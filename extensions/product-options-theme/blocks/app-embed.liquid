@@ -1,0 +1,30 @@
+{{ 'product-options.css' | asset_url | stylesheet_tag }}
+
+<div
+  id="pc-ext-global-embed"
+  data-pc-embed="true"
+  data-pc-shop="{{ shop.permanent_domain | escape }}"
+  data-pc-proxy-base="/apps/customizer"
+  data-pc-debug="{{ block.settings.debug_mode }}"
+>
+  {% if product %}
+    {% render 'product-options-payload', product: product %}
+  {% endif %}
+</div>
+
+<script src="{{ 'product-options.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Options Global Loader",
+  "target": "body",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "debug_mode",
+      "label": "Enable storefront debug logs",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

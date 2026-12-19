@@ -1,0 +1,12 @@
+{
+  "blocks": {
+    "product_options": {
+      "name": "Product Custom Options",
+      "no_js_notice": "Please enable JavaScript to configure product customization options.",
+      "loading": "Loading customization options..."
+    },
+    "app_embed": {
+      "name": "Options Global Loader"
+    }
+  }
+}

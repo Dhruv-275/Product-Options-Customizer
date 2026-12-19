@@ -1,0 +1,27 @@
+{% comment %}
+  Serializes current product, collections, and shop-level $app:customizer_config metafield
+  for zero-latency storefront rendering.
+{% endcomment %}
+{% assign pc_collection_ids = "" %}
+{% for col in product.collections %}
+  {% if pc_collection_ids != "" %}
+    {% assign pc_collection_ids = pc_collection_ids | append: "," %}
+  {% endif %}
+  {% assign pc_collection_ids = pc_collection_ids | append: col.id %}
+{% endfor %}
+
+<script type="application/json" class="pc-ext-context-json">
+{
+  "shop": {{ shop.permanent_domain | json }},
+  "currency": {{ cart.currency.iso_code | default: shop.currency | json }},
+  "locale": {{ request.locale.iso_code | default: "en" | json }},
+  "productId": {{ product.id | json }},
+  "productTitle": {{ product.title | json }},
+  "productHandle": {{ product.handle | json }},
+  "collectionIds": {{ pc_collection_ids | json }},
+  "selectedVariantId": {{ product.selected_or_first_available_variant.id | json }},
+  "basePriceCents": {{ product.selected_or_first_available_variant.price | default: product.price | default: 0 }},
+  "proxyBase": "/apps/customizer",
+  "shopConfig": {{ shop.metafields["$app"]["customizer_config"].value | json }}
+}
+</script>

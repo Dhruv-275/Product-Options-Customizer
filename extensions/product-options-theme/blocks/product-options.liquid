@@ -1,0 +1,52 @@
+{{ 'product-options.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="pc-ext-root"
+  id="pc-ext-{{ block.id }}"
+  data-pc-block-id="{{ block.id }}"
+  data-pc-section-id="{{ section.id }}"
+  data-pc-heading="{{ block.settings.heading | escape }}"
+  data-pc-debug="{{ block.settings.debug_mode }}"
+  {{ block.shopify_attributes }}
+>
+  {% if product %}
+    {% render 'product-options-payload', product: product %}
+    <div class="pc-ext-mount" aria-live="polite"></div>
+    <noscript>
+      <div class="pc-ext-noscript">
+        {{ 'blocks.product_options.no_js_notice' | t }}
+      </div>
+    </noscript>
+  {% elsif request.design_mode %}
+    <div class="pc-ext-editor-placeholder">
+      <strong>Product Custom Options</strong>
+      <p>Assign this block inside a Product template to display customization fields.</p>
+    </div>
+  {% endif %}
+</div>
+
+<script src="{{ 'product-options.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Product Custom Options",
+  "target": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Optional Section Heading",
+      "default": "Customize Your Product"
+    },
+    {
+      "type": "checkbox",
+      "id": "debug_mode",
+      "label": "Enable debug logging",
+      "default": false
+    }
+  ]
+}
+{% endschema %}
